@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сайт-визитка Молосоева Донира</title>
+    <!-- библиотека икнок -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        /*Ообнулиение стилей*/
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /*переменные css*/
+        :root {
+            --primary-color: #6a11cb; /* Основной цвет */
+            --secondary-color: #2575fc; /* Вторичный цвет */
+            --text-color: #333; /* Цвет текста */
+            --light-text: #fff; /* Светлый текст */
+            --background: #f8f9fa; /* Фон */
+            --card-bg: #ffffff; /* Фон карточек */
+            --transition: all 0.3s ease; /* Плавные переходы */
+        }
+        /*базовые стили*/
+        body {
+            font-family: 'Inter', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        /*контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        /*шапка сайта*/
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--light-text);
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--light-text);
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .profession {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        /* чтобы переходить по вкладкам */
+        .tabs {
+            display: flex;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 20px;
+            border: none;
+            background: transparent;
+            color: var(--light-text);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .tab-btn.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 3px;
+            background: var(--light-text);
+        }
+
+        /* таб-контент вкладок */
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /*стили для каждой вкладки*/
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: var(--background);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .info-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-item {
+            background: var(--background);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .skill-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /*галерея*/
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img, .gallery-item video {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img, .gallery-item:hover video {
+            transform: scale(1.05);
+        }
+
+        /*мотивационное письмо */
+        .motivation-letter {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--light-text);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .motivation-letter h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /*мои контакты */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            background: var(--background);
+            padding: 20px;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-right: 15px;
+        }
+
+        /*футер*/
+        footer {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--light-text);
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .social-link {
+            color: var(--light-text);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+            color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- шапка с профилем-->
+        <header>
+            <div class="header-content">
+                <img src="photo.jpg" alt="Фото профиля" class="profile-image" id="profileImage">
+                <h1>Молосоев Донир</h1>
+                <p class="profession">Начинающий программист</p>
+            </div>
+        </header>
+
+        <!--навигация вкладок -->
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="openTab('about')">Обо мне</button>
+            <button class="tab-btn" onclick="openTab('portfolio')">Портфолио</button>
+            <button class="tab-btn" onclick="openTab('motivation')">Мотивация</button>
+            <button class="tab-btn" onclick="openTab('contacts')">Контакты</button>
+        </nav>
+
+        <!--содержимое вкладок -->
+        <main>
+            <!-- вкладко обо мне" -->
+            <div id="about" class="tab-content active">
+                <div class="about-grid">
+                    <div class="info-card">
+                        <h3>📖 Биография</h3>
+                        <p>Когда я обучался в 9 классе я узнал о программировании и меня это сильно вовлекло, и я начал изучать основы базовых языков программирования таких как python, pascal</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>🎓 Образование</h3>
+                        <p>На данный момент обучаюсь в Томском политехническом университете на первом курсе программной инженерии</p>
+                    </div>
+                </div>
+
+                <h2 style="text-align: center; margin: 40px 0 20px; color: var(--primary-color);">Навыки</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <i class='bx bxl-html5 skill-icon'></i>
+                        <h3>HTML/CSS</h3>
+                        <p>Семантическая верстка, адаптивный дизайн</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class='bx bxl-python skill-icon'></i>
+                        <h3>Python</h3>
+                        <p>Pycharm, IDLE</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class='bx bx-palette skill-icon'></i>
+                        <h3>Design</h3>
+                        <p>Photoshop</p>
+                    </div>
+                </div>
+            </div>
+            <!--вкладка портфолио -->
+            <div id="portfolio" class="tab-content">
+                <h2 style="text-align: center; margin-bottom: 30px; color: var(--primary-color);">Мои работы</h2>
+                
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="NPK.jpg" alt="Участие в научно-практической конференции Шаг в будущее">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="" alt="Участие в республиканской научно-практической конференции ШАГ В БУДУЩЕЕ, в ходе которой я познал передовые отечественные разработки">
+                    </div>
+                    </div>
+                </div>
+            </div>
+            <!--вкладка мотивация -->
+            <div id="motivation" class="tab-content">
+                <div class="motivation-letter">
+                    <h2>✉️ Мое мотивационное письмо</h2>
+                    <p>Меня зовут Молосоев Донир, и я подаю заявку на программу ТОП-ИТ, потому что верю в успех: программа дает возможности, а я приношу целеустремленность, потенциал и готовность отдавать все силы для достижения результата.
+
+Почему должны взять именно меня?
+
+Потому что я — не просто человек, который хочет получить знания. Я тот, кто умеет их применять. Моя главная сила — не в том, что я уже все знаю, а в моей способности быстро учиться, глубоко анализировать проблемы и не сдаваться перед трудностями.
+
+Я пришел на эту программу за новыми знаниями и хочу обучиться новому, чтобы сделать сайт, я посмотрел кучу обучающих видео-уроков
+
+Каким я вижу свое будущее в сфере IT?
+
+Я смотрю на свое будущее в IT как на путь постоянного роста и создания реальной ценности. Условно, я делю его на три этапа:
+
+Ближайшее будущее (1-3 года): Я обучаюсь в университете, получаю опыт работы с программами, укрепляю свои базовые знания.
+
+Среднесрочная перспектива (3-5 лет): Я планирую вырасти до уровня ведущего специалиста или тимлида. Я хочу не просто писать код, а архитектурно мыслить, принимать ответственные решения и делиться знаниями с коллегами, возможно, выступая в роли ментора для новичков.
+
+Итоговая цель: В конечном счете, я вижу себя экспертом, чья работа решает важные проблемы. Мне хочется разрабатывать продукты, которые упрощают жизнь людям, оптимизируют бизнес-процессы или вносят вклад в технологический суверенитет нашей страны. Возможно, это будет работа в крупной IT-компании над мировым продуктом, а может быть, участие в стартапе, который изменит какую-то отрасль.
+
+Участие в программе ТОП-ИТ — это решающий шаг на этом пути. Это тот самый старт, который даст мне необходимый импульс, фундамент и связи для всего последующего пути. Я полон энергии и амбиций, чтобы его сделать.
+
+Спасибо за ваше время и рассмотрение моей заявки.
+С уважением,
+Донир
+dvm72@tpu.ru
+</p>
+                    <p>С уважением,<br>Молосоев Донир</p>
+                </div>
+            </div>
+
+            <!--вкладка с контактами -->
+            <div id="contacts" class="tab-content">
+                <h2 style="text-align: center; margin-bottom: 30px; color: var(--primary-color);">Как можно связаться со мной</h2>
+                
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <i class='bx bx-envelope contact-icon'></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>dvm72@tpu.ru ИЛИ molosoevdnoya@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class='bx bx-phone contact-icon'></i>
+                        <div>
+                            <h3>Телефон</h3>
+                            <p>+7 (924) 391-11-18</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class='bx bx-map contact-icon'></i>
+                        <div>
+                            <h3>Где нахожусь</h3>
+                            <p>Томск, Россия</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- футер -->
+        <footer>
+            <div class="social-links">
+                <a href="https://t.me/Jesperek" class="social-link"><i class='bx bxl-telegram'></i></a>
+                <a href="https://vk.com/jespeere" class="social-link"><i class='bx bxl-vk'></i></a>
+
+            </div>
+            <p>© 2025 Молосоев Донир. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script>
+        // переключение вкладк
+        function openTab(tabId) {
+            //скрыть все вкладки
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => tab.classList.remove('active'));
+            
+            //убрать активный класс у всех кнопок
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            
+            //показать выбранную вкладку
+            document.getElementById(tabId).classList.add('active');
+            
+            //активировать нажатую кнопку
+            event.currentTarget.classList.add('active');
+        }
+
+        //загрузка фото профиля
+        document.getElementById('profileImage').addEventListener('click', function() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.getElementById('profileImage').src = e.target.result;
+                    }
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        });
+    </script>
+</body>
+</html>
